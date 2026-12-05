@@ -248,10 +248,10 @@ Example response from the API reference, abridged — real values depend on the 
 | `price.iptu` | integer |  |
 | `price.amount` | integer |  |
 | `price.currency` | string |  |
-| `price.price_max` | object |  |
+| `price.price_max` | null |  |
 | `price.condominium` | integer |  |
 | `price.price_per_m2` | integer |  |
-| `price.price_period` | object |  |
+| `price.price_period` | null |  |
 | `title` | string |  |
 | `images` | string[] |  |
 | `status` | string |  |
@@ -259,7 +259,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `features.floor` | integer |  |
 | `features.suites` | integer |  |
 | `features.area_m2` | integer |  |
-| `features.area_max` | object |  |
+| `features.area_max` | null |  |
 | `features.bedrooms` | integer |  |
 | `features.amenities` | string[] |  |
 | `features.bathrooms` | integer |  |
@@ -466,19 +466,19 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].suites` | integer |  |
 | `results[].address` | string |  |
 | `results[].area_m2` | integer |  |
-| `results[].area_max` | object |  |
+| `results[].area_max` | null |  |
 | `results[].bedrooms` | integer |  |
 | `results[].currency` | string |  |
 | `results[].latitude` | number |  |
 | `results[].bathrooms` | integer |  |
 | `results[].longitude` | number |  |
 | `results[].operation` | string |  |
-| `results[].price_max` | object |  |
+| `results[].price_max` | null |  |
 | `results[].state_code` | string |  |
 | `results[].condominium` | integer |  |
 | `results[].neighborhood` | string |  |
 | `results[].price_per_m2` | integer |  |
-| `results[].price_period` | object |  |
+| `results[].price_period` | null |  |
 
 ## Code examples in other languages
 
