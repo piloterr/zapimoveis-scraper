@@ -8,15 +8,15 @@
 
 The **Piloterr Zap Imóveis Scraper API** lets you extract public data from Zap Imóveis as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Zap Imóveis Ad API** — Get a full Zap Imóveis listing by URL: price, IPTU, features, coordinates, images, and publisher (1 credit).
+- **Zap Imóveis Ad API** — Get a full Zap Imóveis listing by URL: price, IPTU, features, coordinates, images, and publisher (100 credits).
 - **Zap Imóveis Search API** — Search Zap Imóveis listings by city or search URL.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Zap Imóveis Ad API](#zap-imóveis-ad-api) | `/v2/zapimoveis/ad` | 1 | Get a full Zap Imóveis listing by URL |
-| [Zap Imóveis Search API](#zap-imóveis-search-api) | `/v2/zapimoveis/search` | 1 | Search Zap Imóveis listings by city or search URL. Returns prices, IPTU, condominium fees, rooms, and pagination (1 credit). |
+| [Zap Imóveis Ad API](#zap-imóveis-ad-api) | `/v2/zapimoveis/ad` | 100 | Get a full Zap Imóveis listing by URL |
+| [Zap Imóveis Search API](#zap-imóveis-search-api) | `/v2/zapimoveis/search` | 100 | Search Zap Imóveis listings by city or search URL. Returns prices, IPTU, condominium fees, rooms, and pagination (100 credits). |
 
 ## Table of contents
 
@@ -47,9 +47,9 @@ pip install requests        # Python
 
 ## Zap Imóveis Ad API
 
-Get a full Zap Imóveis listing by URL: price, IPTU, features, coordinates, images, and publisher (1 credit).
+Get a full Zap Imóveis listing by URL: price, IPTU, features, coordinates, images, and publisher (100 credits).
 
-`GET | POST https://api.piloterr.com/v2/zapimoveis/ad` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/zapimoveis/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -270,9 +270,9 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Zap Imóveis Search API
 
-Search Zap Imóveis listings by city or search URL. Returns prices, IPTU, condominium fees, rooms, and pagination (1 credit).
+Search Zap Imóveis listings by city or search URL. Returns prices, IPTU, condominium fees, rooms, and pagination (100 credits).
 
-`GET | POST https://api.piloterr.com/v2/zapimoveis/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/zapimoveis/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -522,7 +522,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/zapimoveis/ad` **1**, `/v2/zapimoveis/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/zapimoveis/ad` **100**, `/v2/zapimoveis/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Zap Imóveis API return?
 
