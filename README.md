@@ -8,15 +8,15 @@
 
 The **Piloterr Zap Imóveis Scraper API** lets you extract public data from Zap Imóveis as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Zap Imóveis Ad API** — Get a full Zap Imóveis listing by URL: price, IPTU, features, coordinates, images, and publisher (100 credits).
-- **Zap Imóveis Search API** — Search Zap Imóveis listings by city or search URL.
+- **Zap Imóveis Ad API** — Zap Imóveis listing API: get a full Brazilian property ad by URL, with price, IPTU, features, coordinates, images and publisher.
+- **Zap Imóveis Search API** — Search Zap Imóveis listings by city or search URL, with price in BRL, IPTU, condo fee, rooms, area, coordinates, publisher and pagination.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Zap Imóveis Ad API](#zap-imóveis-ad-api) | `/v2/zapimoveis/ad` | 100 | Get a full Zap Imóveis listing by URL |
-| [Zap Imóveis Search API](#zap-imóveis-search-api) | `/v2/zapimoveis/search` | 100 | Search Zap Imóveis listings by city or search URL. Returns prices, IPTU, condominium fees, rooms, and pagination (100 credits). |
+| [Zap Imóveis Ad API](#zap-imóveis-ad-api) | `/v2/zapimoveis/ad` | 100 | Zap Imóveis listing API |
+| [Zap Imóveis Search API](#zap-imóveis-search-api) | `/v2/zapimoveis/search` | 100 | Search Zap Imóveis listings by city or search URL, with price in BRL, IPTU, condo fee, rooms, area, coordinates, publisher and pagination. |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Zap Imóveis Ad API
 
-Get a full Zap Imóveis listing by URL: price, IPTU, features, coordinates, images, and publisher (100 credits).
+Zap Imóveis listing API: get a full Brazilian property ad by URL, with price, IPTU, features, coordinates, images and publisher.
 
 `GET | POST https://api.piloterr.com/v2/zapimoveis/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -270,7 +270,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Zap Imóveis Search API
 
-Search Zap Imóveis listings by city or search URL. Returns prices, IPTU, condominium fees, rooms, and pagination (100 credits).
+Search Zap Imóveis listings by city or search URL, with price in BRL, IPTU, condo fee, rooms, area, coordinates, publisher and pagination.
 
 `GET | POST https://api.piloterr.com/v2/zapimoveis/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -509,6 +509,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — Zap Imóveis plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
