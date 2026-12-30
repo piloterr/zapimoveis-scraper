@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("S\u00e3o Paulo");
+    "query=" + Uri.EscapeDataString("Rio de Janeiro, RJ");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/zapimoveis/search?" + query);
 var body = await response.Content.ReadAsStringAsync();

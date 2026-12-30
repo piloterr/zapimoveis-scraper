@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'query' => 'São Paulo',
+    'query' => 'Rio de Janeiro, RJ',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/zapimoveis/search?' . $params);

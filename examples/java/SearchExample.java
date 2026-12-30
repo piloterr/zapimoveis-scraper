@@ -14,7 +14,7 @@ public class SearchExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("S\u00e3o Paulo");
+        String query = "query=" + enc("Rio de Janeiro, RJ");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/zapimoveis/search?" + query))

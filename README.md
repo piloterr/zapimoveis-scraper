@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Zap Imóveis Scraper API by Piloterr – scrape Zap Imóveis data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=zapimoveis-scraper"><img src="images/banner.png" alt="Zap Imóveis Scraper API by Piloterr – scrape Zap Imóveis data as JSON" width="100%"></a>
 </p>
 
 # Zap Imóveis Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=zapimoveis-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Zap Imóveis Scraper API** lets you extract public data from Zap Imóveis as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
@@ -33,7 +33,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=zapimoveis-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -55,7 +55,7 @@ Zap Imóveis listing API: get a full Brazilian property ad by URL, with price, I
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Zap Imóveis listing URL. Accepts `/imovel/` and `/lancamentos/`. |
+| `query` | string | ✅ | Full URL of a Zap Imóveis listing, under /imovel/ or /lancamentos/. |
 
 ### Python example
 
@@ -242,9 +242,9 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `price` | object |  |
+| `id` | string | Zap Imóveis listing number. |
+| `url` | string | URL of the listing. |
+| `price` | object | amount, price_max, currency, iptu, condominium, price_period (monthly for a rental) and price_per_m2. |
 | `price.iptu` | integer |  |
 | `price.amount` | integer |  |
 | `price.currency` | string |  |
@@ -252,10 +252,10 @@ Example response from the API reference, abridged — real values depend on the 
 | `price.condominium` | integer |  |
 | `price.price_per_m2` | integer |  |
 | `price.price_period` | null |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `status` | string |  |
-| `features` | object |  |
+| `title` | string | Listing title. |
+| `images` | string[] | Photo URLs. |
+| `status` | string | Listing status, active for a live ad. |
+| `features` | object | area_m2, area_max, bedrooms, bathrooms, suites, parking_spaces, floor, building_floors and amenities. |
 | `features.floor` | integer |  |
 | `features.suites` | integer |  |
 | `features.area_m2` | integer |  |
@@ -265,7 +265,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `features.bathrooms` | integer |  |
 | `features.parking_spaces` | integer |  |
 | `features.building_floors` | integer |  |
-| `location` | object |  |
+| `location` | object | street, neighborhood, city, state, state_code, full_address, latitude, longitude and approximate. |
 | `location.city` | string |  |
 
 ## Zap Imóveis Search API
@@ -278,17 +278,17 @@ Search Zap Imóveis listings by city or search URL, with price in BRL, IPTU, con
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | City, `City, UF`, neighborhood, or full Zap Imóveis search URL. |
-| `operation` | string | — | Transaction type. Used when `query` is a city. Ignored as a path builder when `query` is a full URL. |
-| `property_type` | string | — | Property type. Used when `query` is a city. |
-| `page` | number | — | Page number (1-based). Default: `1`. Values above 1 set `pagina` on the URL. |
-| `min_price` | number | — | Minimum asking price in BRL. |
-| `max_price` | number | — | Maximum asking price in BRL. |
-| `min_area` | number | — | Minimum area in m². |
-| `max_area` | number | — | Maximum area in m². |
-| `min_bedrooms` | number | — | Minimum bedroom count. |
-| `min_bathrooms` | number | — | Minimum bathroom count. |
-| `min_parking` | number | — | Minimum parking spaces. |
+| `query` | string | ✅ | A city, a city with its state code, or a full Zap Imóveis search URL. |
+| `operation` | string | — | sale (default) or rent. venda, aluguel, buy and rental are accepted. Used when query is not a URL. |
+| `property_type` | string | — | apartment, house, penthouse, land, studio, condo, flat, loft, commercial, office, warehouse, store, farm, building or sobrado. Empty means all types. Used when query is not a URL. |
+| `page` | number | — | Page number, starting at 1. |
+| `min_price` | number | — | Lowest price in BRL. |
+| `max_price` | number | — | Highest price in BRL. |
+| `min_area` | number | — | Smallest area in m². |
+| `max_area` | number | — | Largest area in m². |
+| `min_bedrooms` | number | — | Minimum number of bedrooms. |
+| `min_bathrooms` | number | — | Minimum number of bathrooms. |
+| `min_parking` | number | — | Minimum number of parking spaces. |
 
 ### Python example
 
@@ -301,7 +301,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/zapimoveis/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "S\u00e3o Paulo",
+        "query": "Rio de Janeiro, RJ",
     },
     timeout=120,
 )
@@ -353,7 +353,7 @@ type ZapImveisSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "S\u00e3o Paulo",
+  "query": "Rio de Janeiro, RJ",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/zapimoveis/search?${params}`, {
@@ -374,7 +374,7 @@ POST https://api.piloterr.com/v2/zapimoveis/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "São Paulo"}
+{"query": "Rio de Janeiro, RJ"}
 ```
 </details>
 
@@ -454,7 +454,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listing cards: id, url, title, price, price_max, currency, iptu, condominium, price_period, rooms, area_m2, area_max, floor, property_type, operation, address f |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].city` | string |  |
@@ -507,7 +507,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Zap Imóveis plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Zap Imóveis plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=zapimoveis-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -523,7 +523,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/zapimoveis/ad` **100**, `/v2/zapimoveis/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/zapimoveis/ad` **100**, `/v2/zapimoveis/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=zapimoveis-scraper) for plans.
 
 ### What data does the Zap Imóveis API return?
 
@@ -566,20 +566,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=zapimoveis-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=zapimoveis-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=zapimoveis-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=zapimoveis-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Zap Imóveis is a trademark of its respective owner. This repository is not affiliated with or endorsed by Zap Imóveis. Examples are released under the MIT license.</sub>
